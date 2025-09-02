@@ -1,0 +1,42 @@
+<section class="section">
+  <div class="page-width">
+    <div class="grid grid--2-col-tablet grid--1-col">
+      <div>
+        <h3 class="h3">About this piece</h3>
+        <ul class="list-unstyled">
+          {% if product.metafields.custom.materials %}<li><strong>Materials:</strong> {{ product.metafields.custom.materials }}</li>{% endif %}
+          {% if product.metafields.custom.dimensions %}<li><strong>Dimensions:</strong> {{ product.metafields.custom.dimensions }}</li>{% endif %}
+          {% if product.metafields.custom.care %}<li><strong>Care:</strong> {{ product.metafields.custom.care }}</li>{% endif %}
+          {% if product.vendor %}<li><strong>Maker:</strong> {{ product.vendor }}</li>{% endif %}
+        </ul>
+      </div>
+      <div>
+        <h3 class="h3">You may also like</h3>
+        <div id="reco-{{ section.id }}" class="grid grid--3-col-tablet grid--2-col">
+          {% for recommendation in recommendations.products %}
+            {% render 'card-product', card_product: recommendation, media_aspect_ratio: 'square', show_secondary_image: true %}
+          {% else %}
+            <p>No recommendations yet.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .list-unstyled{list-style:none;padding:0;margin:0}
+    .list-unstyled li{margin:.35rem 0}
+  </style>
+</section>
+
+{% schema %}
+{
+  "name": "Product Extras + Recommendations",
+  "settings": [],
+  "presets": [{ "name": "Product Extras + Recommendations" }]
+}
+{% endschema %}
+
+{% javascript %}
+/* Nothing required; Dawn handles product card JS. */
+{% endjavascript %}
